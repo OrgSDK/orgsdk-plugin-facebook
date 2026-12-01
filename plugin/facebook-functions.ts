@@ -246,15 +246,19 @@ export function createSafeFunctions(configStore: ConfigStore): SafeFunction[] {
 				examples: [
 					{
 						title: "Share a blog post link",
-						code: `const post = await facebook.createPagePost({
-  message: "New on the blog: Why source transparency matters in AI research",
-  linkUrl: "https://quokly.com.au/blog/why-source-transparency",
+						code: `// Publish this link on the connected account. Replace the sample link with your article.
+return await facebook.createPagePost({
+  message: "Read about our new workshop",
+  linkUrl: "https://example.com/workshop",
 });`,
 					},
 					{
 						title: "Schedule a post for tomorrow",
-						code: `const tomorrow = Math.floor(Date.now() / 1000) + 86400;
-await facebook.createPagePost({
+						code: `// Facebook expects the scheduled time in seconds since January 1970.
+const tomorrow = Math.floor(Date.now() / 1000) + 86_400;
+
+// Schedule the message on the configured Page.
+return await facebook.createPagePost({
   message: "Coming tomorrow: AI research for policy analysts",
   scheduledPublishTime: tomorrow,
 });`,

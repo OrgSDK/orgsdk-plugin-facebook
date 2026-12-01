@@ -30,6 +30,19 @@ secret record. See [the current distribution guide](docs/npm-distribution.md).
 
 Set plugin configuration `{ "pageId": "YOUR_PAGE_ID" }`. The plugin resolves a page access token from the host-supplied user token, checks the returned page ID, and uses bearer headers. Do not store a page token or page ID in the OAuth snapshot.
 
+## Try it in a project
+
+Enable the plugin and attach its project credential, then run this example in an OrgSDK action.
+
+```typescript
+// Show the names of the Facebook Pages this connection can access.
+const pages = await facebook.getPages({});
+
+return pages.map((page) => page.name);
+```
+
+The result lists the names of the Pages available to the connected account.
+
 ## Historical author-source and hosted-catalogue reference
 
 The material below preserves the original extraction and legacy authoring

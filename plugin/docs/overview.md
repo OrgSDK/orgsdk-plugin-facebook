@@ -56,23 +56,15 @@ Required scopes: `pages_show_list`, `pages_read_engagement`,
 ## Using it in a workflow
 
 ```typescript
-const pages = await getPages();
-const page = pages.find((p) => p.name === "Acme");
-if (!page) throw new Error("Acme page not found");
+// Show the names of the Facebook Pages this connection can access.
+const pages = await facebook.getPages({});
 
-const post = await createPagePost({
-  pageId: page.id,
-  message: "New blog post: Scaling agent workflows →",
-  linkUrl: "https://acme.com/blog/scaling-agents",
-});
-
-// Pull metrics later
-const insights = await getPostInsights({ pageId: page.id, postId: post.id });
+return pages.map((page) => page.name);
 ```
 
 ## Notes
 
-- All operations are scoped to a **Page** (`pageId`) — pass it per call.
-- Scheduled publishing uses `scheduledPublishTime` (UTC ISO string) on
+- Set the target Page ID in the Facebook plugin configuration before working with posts.
+- Scheduled publishing uses `scheduledPublishTime` (Unix time in seconds) on
   `createPagePost`.
 - No `guides/` reference yet; agent usage patterns can be added later.

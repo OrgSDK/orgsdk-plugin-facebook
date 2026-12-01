@@ -73,7 +73,7 @@ describe("packaging", () => {
 		>;
 
 		expect(pkg.name).toBe("@orgsdk/plugin-facebook");
-		expect(pkg.version).toBe("1.0.3");
+		expect(pkg.version).toBe("1.0.4");
 		expect(pkg.type).toBe("module");
 		// Configuration uses the declared, bundled Zod validator.
 		expect(pkg.dependencies).toEqual({ zod: "4.6.7" });

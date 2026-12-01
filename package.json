@@ -1,6 +1,6 @@
 {
 	"name": "@orgsdk/plugin-facebook",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"description": "Facebook page management: posting, scheduling, insights, and engagement metrics",
 	"type": "module",
 	"private": true,
